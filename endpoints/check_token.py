@@ -10,5 +10,6 @@ class CheckToken(Endpoint):
     def check_token(self, token):
         self.response = requests.get(
             f'{self.url}/authorize/{token}',
-            headers={'Authorization': token}
+            headers={'Authorization': token},
+            timeout=self.timeout
         )
